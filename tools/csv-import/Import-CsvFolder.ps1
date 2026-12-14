@@ -108,8 +108,9 @@ try {
             for ($c = 1; $c -le 5; $c++) { if ("$($old[$i, $c])" -ne '') { $used = $true; break } }
             if (-not $used) { continue }
             $last = $i
-            if ($old[$i, 1] -is [double] -and $old[$i, 4] -is [double]) {
-                $k = Get-RowKey ([datetime]::FromOADate($old[$i, 1])) "$($old[$i, 2])" "$($old[$i, 3])" $old[$i, 4]
+            $oldDate = $old[$i, 1]; $oldAmount = $old[$i, 4]
+            if ($oldDate -is [double] -and $oldAmount -is [double]) {
+                $k = Get-RowKey ([datetime]::FromOADate($oldDate)) "$($old[$i, 2])" "$($old[$i, 3])" $oldAmount
                 $have[$k] = 1 + $have[$k]
             }
         }

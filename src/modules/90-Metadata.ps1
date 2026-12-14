@@ -18,6 +18,14 @@ function Clear-Metadata([string]$path) {
         & $edit $zip.GetEntry('xl/workbook.xml') { param($x) $x -replace '<mc:AlternateContent[^>]*>\s*<mc:Choice Requires="x15">\s*<x15ac:absPath.*?</mc:AlternateContent>', '' }
         & $edit $zip.GetEntry('docProps/core.xml') { param($x) $x -replace '<dc:creator>.*?</dc:creator>', '<dc:creator></dc:creator>' -replace '<cp:lastModifiedBy>.*?</cp:lastModifiedBy>', '<cp:lastModifiedBy></cp:lastModifiedBy>' }
         & $edit $zip.GetEntry('docProps/app.xml') { param($x) $x -replace '<Company>.*?</Company>', '<Company></Company>' -replace '<Manager>.*?</Manager>', '' }
+        # プリンター設定 (機種名などを含む)。シートからの参照も一緒に外す
+        foreach ($e in @($zip.Entries | Where-Object { $_.FullName -match '^xl/worksheets/[^/]+\.xml$' })) {
+            & $edit $e { param($x) $x -replace '(<pageSetup\b[^>]*?)\s+r:id="[^"]*"', '$1' }
+        }
+        foreach ($e in @($zip.Entries | Where-Object { $_.FullName -match '^xl/worksheets/_rels/' })) {
+            & $edit $e { param($x) $x -replace '<Relationship\b[^>]*printerSettings[^>]*/>', '' }
+        }
+        foreach ($e in @($zip.Entries | Where-Object { $_.FullName -like 'xl/printerSettings/*' })) { $e.Delete() }
     }
     finally { $zip.Dispose() }
 }
