@@ -1,0 +1,17 @@
+# Excel の一時ファイル
+~$*
+*.tmp
+# 自動取込のバックアップ・作業用
+*_backup_*.xlsx
+/work/
+# 秘密情報の混入防止
+.env
+*.pem
+*.key
+credentials*.json
+# エディタ / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
