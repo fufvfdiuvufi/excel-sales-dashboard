@@ -131,6 +131,7 @@ function Build-Calc($wb) {
 
     # --- グラフ用 ---
     Set-Head $ws 'BI2' @('月', '当年売上', '前年売上', '利益')
+    $ws.Range('BJ2').Formula = '=選択_年度&"年度"'; $ws.Range('BK2').Formula = '=(選択_年度-1)&"年度"'    # グラフの凡例に使う
     $ws.Range('BI3:BI14').Formula = '=T4'
     $ws.Range('BJ3:BJ14').Formula = "=INDEX($(& $rg 'AA'),`$B`$12+ROW()-3)"
     $ws.Range('BK3:BK14').Formula = "=IF(`$B`$12<=12,0,INDEX($(& $rg 'AA'),MAX(`$B`$12+ROW()-15,1)))"
