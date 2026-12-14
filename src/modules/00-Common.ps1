@@ -79,7 +79,7 @@ function Set-Style($r, [hashtable]$s) {
     if ($s.Fmt)    { $r.NumberFormat = $s.Fmt }
     if ($s.Wrap)   { $r.WrapText = $true }
     if ($s.Indent) { $r.IndentLevel = $s.Indent }
-    if ($s.Height) { $r.RowHeight = $s.Height }
+    if ($s.Height) { $r.RowHeight = [int]$s.Height }
     switch ($s.Align) { 'L' { $r.HorizontalAlignment = -4131 } 'C' { $r.HorizontalAlignment = -4108 } 'R' { $r.HorizontalAlignment = -4152 } }
     if ($s.Unlock) { $r.Locked = $false }
     if ($s.Bottom) { $b = $r.Borders.Item(9); $b.LineStyle = 1; $b.Color = Get-C $s.Bottom

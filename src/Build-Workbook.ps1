@@ -32,8 +32,8 @@ $variants = @(
 )
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-# 保存先のパスがファイル内に記録されるため、個人名を含まない一時フォルダーで生成する
-$work = Join-Path ([IO.Path]::GetPathRoot($root)) ('temp\xlsx-build-' + [guid]::NewGuid().ToString('N'))
+# 一時フォルダーで生成し、保存先パスなどを除去してから OutDir へ移す
+$work = Join-Path ([IO.Path]::GetTempPath()) ('xlsx-build-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $work | Out-Null
 
 $xl = Start-Excel

@@ -52,7 +52,7 @@ function Build-InputSheet($wb, [string]$sheet, [string]$kind, [string]$dateLabel
     Add-Rule $ws.Range('F6') '=$F$6>0' @{ Bg = 'WarnBg'; Fg = 'WarnText' }
 
     Set-Cell $ws 'B7:F7' $null @{ Bg = 'Input'; Align = 'C'; Size = 9; Fg = 'Sub' }; Set-Value $ws.Range('D7') '入力する列'
-    Set-Cell $ws 'G7:K7' $null @{ Bg = 'Calc'; Align = 'C'; Size = 9; Fg = 'Sub' }; Set-Value $ws.Range('H7') '自動計算（編集不可）'
+    Set-Cell $ws 'G7:K7' $null @{ Bg = 'Calc'; Align = 'C'; Size = 9; Fg = 'Sub' }; Set-Value $ws.Range('G7') '自動計算（編集不可）'
     Add-Header $ws 'B8:K8' @($dateLabel, $noun, $textLabel, '金額（円）', '備考', '判定', '集計日', '年月', '番号', '集計金額')
 
     # 入力欄

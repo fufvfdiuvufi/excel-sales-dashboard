@@ -16,7 +16,10 @@ function Set-VirtualPrinter($xl) {
 }
 
 function Stop-Excel($xl) {
-    $xl.Quit()
-    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($xl)
+    # 子オブジェクト (シート・グラフなど) の参照を先に解放してから終了する。
+    # 逆の順にすると、終了処理中の Excel に解放要求が届いてクラッシュすることがある
     [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    $xl.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl)
 }
